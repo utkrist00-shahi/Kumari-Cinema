@@ -1,0 +1,265 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="KumariCinema.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - KumariCinemas</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    
+    <!-- Custom KumariCinemas Styles -->
+    <style>
+        :root {
+            --primary-color: #e50914;
+            --secondary-color: #141414;
+            --accent-color: #f5c518;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .navbar-brand:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .nav-link {
+            color: #ffffff !important;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .dropdown-menu {
+            background-color: var(--secondary-color);
+            border: 1px solid #333;
+        }
+        
+        .dropdown-item {
+            color: #ffffff;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+        
+        .body-content {
+            padding: 20px;
+            min-height: calc(100vh - 200px);
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .page-title {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #b8070f;
+            border-color: #b8070f;
+        }
+        
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .card-header {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .table {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .table thead {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+        }
+        
+        .gridview-style {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .gridview-style th {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .gridview-style td {
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .gridview-style tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .form-section {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .validation-error {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+        }
+        
+        .success-message {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .error-message {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .dashboard-card {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2d2d2d 100%);
+            color: #ffffff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-card h3 {
+            color: var(--accent-color);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/">🎬 KumariCinemas</a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" 
+                    title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <!-- Home -->
+                        <li class="nav-item">
+                            <a class="nav-link" runat="server" href="~/Home.aspx">
+                                <i class="bi bi-house-door"></i> Home
+                            </a>
+                        </li>
+                        
+                        <!-- Basic Management Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="basicDropdown" role="button" 
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                📋 Management
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="basicDropdown">
+                                <li><a class="dropdown-item" href="UserDetails.aspx">👤 User Management</a></li>
+                                <li><a class="dropdown-item" href="MovieDetails.aspx">🎥 Movie Management</a></li>
+                                <li><a class="dropdown-item" href="TheaterDetails.aspx">🏛️ Theater Management</a></li>
+                                <li><a class="dropdown-item" href="HallDetails.aspx">🎪 Hall Management</a></li>
+                                <li><a class="dropdown-item" href="ShowtimesDetails.aspx">🕐 Showtime Management</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" href="PaymentDetails.aspx">💰 Payment & Pricing</a></li>
+                                <li><a class="dropdown-item" href="SeatManagement.aspx">🪑 Seat Management</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" href="BookingDetails.aspx">📝 Booking Management</a></li>
+                                <li><a class="dropdown-item" href="TicketDetails.aspx">🎫 Ticket Management</a></li>
+                            </ul>
+                        </li>
+                        
+                        <!-- Reports Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" 
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                📊 Reports
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                                <li><a class="dropdown-item" href="UserTicket.aspx">🎟️ User Ticket History</a></li>
+                                <li><a class="dropdown-item" href="TheaterCityHallMovie.aspx">🎬 Theater Movies</a></li>
+                                <li><a class="dropdown-item" href="MovieTheaterCityHallOccupancyPerformer.aspx">📈 Occupancy Report</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        
+        <footer class="text-center">
+            <div class="container">
+                <p class="mb-0">&copy; <%: DateTime.Now.Year %> - KumariCinemas | Movie Ticketing System</p>
+                <small>Your Entertainment, Our Passion</small>
+            </div>
+        </footer>
+    </form>
+    <script src="Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>

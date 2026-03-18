@@ -1,0 +1,234 @@
+# ================================================================
+# KumariCinemas - ASP.NET Web Forms Project
+# .gitignore - Exclude unnecessary files from version control
+# ================================================================
+
+# ================================================================
+# BUILD OUTPUTS & ARTIFACTS
+# ================================================================
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.msi
+*.msix
+*.msAppBundle
+
+# ================================================================
+# VISUAL STUDIO IDE FILES
+# ================================================================
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.ncb
+*.VC.db
+*.VC.VC.opendb
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# ================================================================
+# RESHARPER & CODE ANALYSIS
+# ================================================================
+_ReSharper*/
+*.resharper
+.resharper
+*.DotSettings
+*.DotSettings.user
+reSharper.xml
+
+# ================================================================
+# NUGET & DEPENDENCIES
+# ================================================================
+packages/
+!packages/repositories.config
+*.nuget.props
+*.nuget.targets
+.nuget/
+
+# ================================================================
+# DATABASE FILES & CONNECTIONS
+# ================================================================
+*.mdf
+*.ldf
+*.ndf
+*.sqlite
+*.sqlite3
+*.db
+*.dbproj.user
+App_Data/
+# Don't ignore KumariCinemas_Setup.sql - keep database scripts
+!Database/KumariCinemas_Setup.sql
+
+# ================================================================
+# CONFIGURATION FILES WITH SENSITIVE DATA
+# ================================================================
+Web.config
+Web.Release.config
+Web.Debug.config
+appsettings.json
+appsettings.*.json
+# Keep template only
+!Web.config.template
+!appsettings.template.json
+
+# ================================================================
+# PUBLISH & DEPLOYMENT
+# ================================================================
+Publish/
+publish/
+PublishProfiles/
+*.PublishSettings
+*.azurePubxml
+*.pubxml
+*.pubxml.user
+*.cfg
+*.publish.xml
+*.rar
+*.zip
+.deployment
+
+# ================================================================
+# TEST RESULTS
+# ================================================================
+TestResults/
+*.trx
+*.coverage
+
+# ================================================================
+# TEMPORARY FILES
+# ================================================================
+Temp/
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+*.logx
+
+# ================================================================
+# OS SPECIFIC FILES
+# ================================================================
+# Windows
+Thumbs.db
+Desktop.ini
+.DS_Store
+Thumbs.db:encryptable
+ehthumbs.db
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+.directory
+*~
+
+# ================================================================
+# IDE SPECIFIC
+# ================================================================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+target/
+.gradle/
+build/
+
+# ================================================================
+# VISUAL STUDIO CODE
+# ================================================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# ================================================================
+# AZURE & CLOUD
+# ================================================================
+.azure/
+*.publishsettings
+PublishProfiles/
+
+# ================================================================
+# LOCAL DEVELOPMENT
+# ================================================================
+.local
+.env
+.env.local
+local.settings.json
+secrets.json
+.secrets/
+
+# ================================================================
+# CACHE DIRECTORIES
+# ================================================================
+.cache/
+*.cache
+node_modules/
+bower_components/
+dist/
+
+# ================================================================
+# REPORT & ANALYTICS
+# ================================================================
+coverage/
+report/
+reports/
+*.coverage
+
+# ================================================================
+# BACKUP & RECOVERY FILES
+# ================================================================
+*.backup
+*.bkp
+*.rej
+*.orig
+
+# ================================================================
+# BUILD ARTIFACTS
+# ================================================================
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Oo]bj/
+[Bb]in/
+
+# ================================================================
+# BREAKPOINT FILES
+# ================================================================
+*.bml
+
+# ================================================================
+# VISUAL STUDIO CACHE FILES
+# ================================================================
+.vs/
+!.vs/config.json
+
+# ================================================================
+# KEEP IMPORTANT PROJECT FILES
+# ================================================================
+!.gitkeep
+!Web.config.example
+!Web.config.template
